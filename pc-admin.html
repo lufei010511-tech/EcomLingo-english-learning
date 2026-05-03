@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨境PM英语 - 管理后台</title>
+  <style>
+    body{margin:0;background:#f5f7fb;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#0f172a}
+    .wrap{padding:16px;display:grid;gap:14px}
+    .head{font-size:28px;font-weight:800}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .card{background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:12px}
+    .k{font-size:12px;color:#64748b}.v{font-size:30px;font-weight:800;margin-top:4px}
+    .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+    .chart{height:220px;background:linear-gradient(180deg,#eff6ff,#fff);border:1px dashed #bfdbfe;border-radius:10px;display:grid;place-items:center;color:#1d4ed8;font-weight:700}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid #eef2f7;padding:8px;text-align:left;font-size:13px}
+    th{color:#64748b}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">管理员数据看板</div>
+    <section class="grid4">
+      <div class="card"><div class="k">总用户数</div><div class="v">8,942</div></div>
+      <div class="card"><div class="k">DAU</div><div class="v">1,276</div></div>
+      <div class="card"><div class="k">平均学习时长</div><div class="v">14m</div></div>
+      <div class="card"><div class="k">考试参与率</div><div class="v">63%</div></div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>近30天活跃趋势</h3>
+        <div class="chart">ECharts 折线图区域（DAU/WAU/MAU）</div>
+      </div>
+      <div class="card">
+        <h3>计划完成率分布</h3>
+        <div class="chart">ECharts 饼图区域</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>用户学习概览</h3>
+      <table>
+        <thead>
+          <tr><th>用户名</th><th>注册时间</th><th>最近活跃</th><th>累计学习词数</th><th>生词本数量</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>pm_halara</td><td>2026-01-03</td><td>10分钟前</td><td>632</td><td>41</td></tr>
+          <tr><td>cross_pm_lee</td><td>2026-02-11</td><td>1小时前</td><td>405</td><td>28</td></tr>
+          <tr><td>seller_amy</td><td>2026-02-18</td><td>今天 20:16</td><td>521</td><td>34</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

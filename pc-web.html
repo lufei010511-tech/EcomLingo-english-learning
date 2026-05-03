@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨境PM英语 - PC版</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --line: #e8edf5;
+      --text: #0f172a;
+      --sub: #64748b;
+      --brand: #2563eb;
+      --ok: #059669;
+      --bad: #dc2626;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr 320px;
+      min-height: 100vh;
+      gap: 16px;
+      padding: 16px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, .04);
+    }
+    .sidebar { padding: 16px; }
+    .logo { font-size: 20px; font-weight: 800; margin-bottom: 20px; }
+    .nav a {
+      display: block;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .nav a.active { background: #eff6ff; color: #1d4ed8; }
+    .main { padding: 18px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .top h1 { margin: 0; font-size: 26px; }
+    .badge {
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: #eff6ff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .s-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fbfdff;
+    }
+    .s-card .k { color: var(--sub); font-size: 12px; }
+    .s-card .v { font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .study-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      min-height: 370px;
+      background: linear-gradient(160deg, #f8fcff 0%, #fff 45%);
+    }
+    .word { font-size: 56px; font-weight: 800; margin: 18px 0 8px; text-align: center; }
+    .phonetic { text-align: center; color: #475569; font-size: 22px; margin-bottom: 16px; }
+    .desc {
+      margin: 0 auto;
+      max-width: 720px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      color: #334155;
+      line-height: 1.6;
+      min-height: 110px;
+    }
+    .btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      height: 44px;
+      font-size: 15px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .btn.ok { color: #fff; background: var(--ok); border-color: var(--ok); }
+    .btn.bad { color: #fff; background: var(--bad); border-color: var(--bad); }
+    .btn.warn { color: #fff; background: var(--warn); border-color: var(--warn); }
+    .btn.next { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .right { padding: 16px; }
+    .block { margin-bottom: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .block h3 { margin: 0 0 8px; font-size: 16px; }
+    .list { margin: 0; padding-left: 16px; color: #475569; }
+    .list li { margin-bottom: 6px; }
+    .kpi {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 14px;
+    }
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      width: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="logo">跨境PM英语</div>
+      <nav class="nav">
+        <a class="active" href="#">词汇学习</a>
+        <a href="#">听说练习</a>
+        <a href="#">生词本</a>
+        <a href="#">考试中心</a>
+        <a href="#">学习计划</a>
+        <a href="#">个人中心</a>
+      </nav>
+    </aside>
+
+    <section class="panel main">
+      <div class="top">
+        <h1>学习台</h1>
+        <span class="badge">跨境电商词汇路径 · L2</span>
+      </div>
+
+      <div class="stats">
+        <div class="s-card"><div class="k">今日进度</div><div class="v" id="done">0/16</div></div>
+        <div class="s-card"><div class="k">复习正确率</div><div class="v" id="acc">0%</div></div>
+        <div class="s-card"><div class="k">学习时长</div><div class="v" id="mins">0m</div></div>
+        <div class="s-card"><div class="k">待复习</div><div class="v" id="todo">16</div></div>
+      </div>
+
+      <article class="study-box">
+        <div style="text-align:center;color:#64748b;">当前词条</div>
+        <div class="word" id="word">margin</div>
+        <div class="phonetic" id="phonetic">/ˈmɑːrdʒɪn/</div>
+        <div class="desc" id="desc">点击下方按钮开始作答，系统将根据你掌握情况动态调整复习间隔。</div>
+        <div class="btns">
+          <button class="btn bad" id="bad">不认识</button>
+          <button class="btn warn" id="vague">模糊回忆</button>
+          <button class="btn ok" id="ok">我认识</button>
+          <button class="btn next" id="next">下一个</button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="panel right">
+      <div class="block">
+        <h3>今日学习计划</h3>
+        <div class="kpi"><span>词汇学习</span><strong id="wP">0 / 16</strong></div>
+        <div class="progress"><span id="wBar"></span></div>
+        <div class="kpi" style="margin-top:10px;"><span>听说练习</span><strong>0 / 6</strong></div>
+        <div class="progress"><span style="width:0;"></span></div>
+      </div>
+
+      <div class="block">
+        <h3>生词本提醒</h3>
+        <ul class="list">
+          <li>fulfillment（履约）连续错误 2 次</li>
+          <li>cart abandonment（弃购）建议加入今日复习</li>
+          <li>A/B testing（A/B测试）可转入掌握词</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>模块入口</h3>
+        <ul class="list">
+          <li>10题词汇测试（5分钟）</li>
+          <li>听力填空（关键词识别）</li>
+          <li>场景翻译（跨境业务口语）</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const queue = [
+      { word: "margin", pho: "/ˈmɑːrdʒɪn/", cn: "利润空间；毛利", ex: "We need to keep a healthy margin in Q4." },
+      { word: "retention", pho: "/rɪˈtenʃən/", cn: "留存率", ex: "Our new onboarding flow improved retention." },
+      { word: "fulfillment", pho: "/fʊlˈfɪlmənt/", cn: "履约；发货执行", ex: "Fulfillment speed affects customer satisfaction." },
+      { word: "listing", pho: "/ˈlɪstɪŋ/", cn: "商品刊登；详情页", ex: "The listing quality score dropped after image change." }
+    ];
+
+    const st = { i: 0, done: 0, ok: 0, total: 16, start: Date.now() };
+    const $ = (id) => document.getElementById(id);
+
+    function updateWord() {
+      const w = queue[st.i];
+      $("word").textContent = w.word;
+      $("phonetic").textContent = w.pho;
+      $("desc").textContent = "释义：" + w.cn + "。例句：" + w.ex;
+    }
+
+    function syncKpi() {
+      $("done").textContent = st.done + "/" + st.total;
+      $("todo").textContent = Math.max(0, st.total - st.done);
+      const acc = st.done ? Math.round((st.ok / st.done) * 100) : 0;
+      $("acc").textContent = acc + "%";
+      $("wP").textContent = st.done + " / " + st.total;
+      $("wBar").style.width = Math.min(100, (st.done / st.total) * 100) + "%";
+      $("mins").textContent = Math.max(1, Math.floor((Date.now() - st.start) / 60000)) + "m";
+    }
+
+    function answer(type) {
+      st.done += 1;
+      if (type === "ok") st.ok += 1;
+      syncKpi();
+      const map = {
+        ok: "已记录：认识。下一次复习间隔将延长。",
+        bad: "已记录：不认识。该词已加入高优先复习队列。",
+        vague: "已记录：模糊回忆。将安排近期再次出现。"
+      };
+      $("desc").textContent = map[type];
+    }
+
+    function next() {
+      st.i = (st.i + 1) % queue.length;
+      updateWord();
+      syncKpi();
+    }
+
+    $("ok").addEventListener("click", () => answer("ok"));
+    $("bad").addEventListener("click", () => answer("bad"));
+    $("vague").addEventListener("click", () => answer("vague"));
+    $("next").addEventListener("click", next);
+
+    updateWord();
+    syncKpi();
+  </script>
+</body>
+</html>

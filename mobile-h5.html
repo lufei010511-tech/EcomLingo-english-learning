@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>跨境PM英语 - 手机H5</title>
+  <style>
+    :root {
+      --bg-start: #a8ead6;
+      --bg-end: #f7f7f7;
+      --text: #202124;
+      --sub: #6b7280;
+      --ok: #10b981;
+      --bad: #ef4444;
+      --card: #ffffff;
+      --line: #eceff3;
+      --brand: #0ea5e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-start) 0%, #d9f4e9 12%, var(--bg-end) 42%, #fff 100%);
+    }
+    .phone {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 14px 14px 80px;
+    }
+    .top-stats {
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 58px;
+    }
+    .stat-title { font-size: 12px; color: #667085; }
+    .stat-value { font-size: 26px; font-weight: 700; }
+    .stat-unit { font-size: 12px; color: #6b7280; }
+    .word-stage {
+      margin-top: 34px;
+      text-align: center;
+    }
+    .reviewed {
+      display: inline-block;
+      font-size: 12px;
+      color: #64748b;
+      padding: 3px 10px;
+      border: 1px solid #dbe4ec;
+      border-radius: 999px;
+      background: rgba(255,255,255,.65);
+    }
+    .word {
+      margin: 8px 0 4px;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .phonetic {
+      color: #374151;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .audio-btn {
+      border: none;
+      background: #fff;
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 10px 16px;
+      margin-top: 14px;
+      font-size: 14px;
+      box-shadow: 0 5px 14px rgba(0,0,0,.06);
+    }
+    .hint {
+      margin: 120px 0 18px;
+      text-align: center;
+      color: var(--sub);
+      line-height: 1.4;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .answer-area {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .btn {
+      border: none;
+      background: #fff;
+      border-radius: 18px;
+      min-height: 84px;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 10px 18px rgba(15, 23, 42, .06);
+    }
+    .btn.bad { color: var(--bad); }
+    .btn.ok { color: var(--ok); }
+    .btn.gray { color: #334155; font-size: 24px; }
+    .detail {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+    }
+    .detail.show { display: block; }
+    .detail h3 { margin: 0 0 8px; font-size: 18px; }
+    .detail p { margin: 8px 0; color: #475569; line-height: 1.5; }
+    .detail .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .tag { background: #e8f8ff; color: #0369a1; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+    .next-btn {
+      width: 100%;
+      border: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      height: 44px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #0ea5e9, #2563eb);
+    }
+    .bottom-tab {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      max-width: 430px;
+      width: 100%;
+      padding: 9px 14px 10px;
+      background: rgba(255,255,255,.93);
+      border-top: 1px solid #e7edf3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .bottom-tab .active { color: #0f172a; font-weight: 700; }
+    .summary {
+      margin-top: 16px;
+      background: #fff;
+      border: 1px solid #e8ecf3;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <section class="top-stats">
+      <div><div class="stat-title">今日复习</div><div><span id="doneCount" class="stat-value">0</span><span class="stat-unit">/10</span></div></div>
+      <div><div class="stat-title">今日新词</div><div><span id="newCount" class="stat-value">0</span><span class="stat-unit">/6</span></div></div>
+      <div><div class="stat-title">学习时间</div><div><span id="minutes" class="stat-value">0</span><span class="stat-unit">min</span></div></div>
+    </section>
+
+    <section class="word-stage">
+      <div class="reviewed" id="reviewed">0 个周期学过</div>
+      <div class="word" id="word">code</div>
+      <div class="phonetic" id="phonetic">/koud/</div>
+      <button class="audio-btn" id="speakBtn">🔊 重播发音</button>
+    </section>
+
+    <div class="hint" id="hint">尝试回想释义<br/>点击空白处可查看提示</div>
+
+    <section class="answer-area">
+      <button class="btn bad" id="unknownBtn">不认识</button>
+      <button class="btn gray" id="vagueBtn">模糊回忆</button>
+      <button class="btn ok" id="knownBtn">我认识</button>
+      <button class="btn" id="nextFromButtons">下一个</button>
+    </section>
+
+    <section class="detail" id="detail">
+      <h3 id="cnTitle">编码；代码</h3>
+      <p id="example">We need to optimize this module before Black Friday.</p>
+      <p id="translation">在黑五前我们要优化这个模块。</p>
+      <div class="tags" id="tags"></div>
+      <button class="next-btn" id="nextBtn">下一个单词</button>
+    </section>
+
+    <section class="summary" id="summary">今日目标：跨境产品经理词汇 16 个，听说练习 6 句。</section>
+  </main>
+
+  <nav class="bottom-tab">
+    <div class="active">学习</div>
+    <div>生词本</div>
+    <div>考试</div>
+    <div>我的</div>
+  </nav>
+
+  <script>
+    const words = [
+      { word: "SKU", phonetic: "/ˌes keɪ ˈjuː/", meaning: "库存量单位", ex: "Please confirm the MOQ for this SKU.", zh: "请确认这个SKU的最小起订量。", tags: ["供应链", "基础术语"], reviewed: 3, isNew: true },
+      { word: "conversion", phonetic: "/kənˈvɜːrʒən/", meaning: "转化（率）", ex: "A faster checkout can improve conversion.", zh: "更快的结账流程能提升转化。", tags: ["增长", "数据分析"], reviewed: 1, isNew: false },
+      { word: "fulfillment", phonetic: "/fʊlˈfɪlmənt/", meaning: "履约；发货执行", ex: "Fulfillment delay hurts customer trust.", zh: "履约延迟会影响客户信任。", tags: ["物流", "售后"], reviewed: 2, isNew: false },
+      { word: "listing", phonetic: "/ˈlɪstɪŋ/", meaning: "商品详情页/刊登", ex: "The listing title should include key attributes.", zh: "商品标题应包含关键属性。", tags: ["电商运营", "选品"], reviewed: 0, isNew: true }
+    ];
+
+    const state = { index: 0, learned: 0, learnedNew: 0, mins: 0, start: Date.now() };
+    const el = (id) => document.getElementById(id);
+
+    function render() {
+      const w = words[state.index];
+      el("word").textContent = w.word;
+      el("phonetic").textContent = w.phonetic;
+      el("cnTitle").textContent = w.meaning;
+      el("example").textContent = w.ex;
+      el("translation").textContent = w.zh;
+      el("reviewed").textContent = w.reviewed + " 个周期学过";
+      el("tags").innerHTML = w.tags.map((t) => '<span class="tag">' + t + '</span>').join("");
+      el("detail").classList.remove("show");
+      el("doneCount").textContent = state.learned;
+      el("newCount").textContent = state.learnedNew;
+      const mins = Math.max(1, Math.floor((Date.now() - state.start) / 60000));
+      state.mins = mins;
+      el("minutes").textContent = String(mins);
+      el("hint").innerHTML = "尝试回想释义<br/>点击空白处可查看提示";
+    }
+
+    function showDetail(mode) {
+      const w = words[state.index];
+      el("detail").classList.add("show");
+      if (mode === "vague") {
+        el("hint").innerHTML = "记忆提示：<br/>" + w.ex;
+      } else if (mode === "known") {
+        el("hint").innerHTML = "很好，继续保持";
+      } else {
+        el("hint").innerHTML = "没关系，先理解再记忆";
+      }
+      state.learned += 1;
+      if (w.isNew) state.learnedNew += 1;
+      el("doneCount").textContent = state.learned;
+      el("newCount").textContent = state.learnedNew;
+    }
+
+    function nextWord() {
+      state.index = (state.index + 1) % words.length;
+      render();
+    }
+
+    function speakCurrent() {
+      const w = words[state.index];
+      if (!("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(w.word);
+      utter.lang = "en-US";
+      utter.rate = 0.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
+    el("knownBtn").addEventListener("click", () => showDetail("known"));
+    el("unknownBtn").addEventListener("click", () => showDetail("unknown"));
+    el("vagueBtn").addEventListener("click", () => showDetail("vague"));
+    el("nextBtn").addEventListener("click", nextWord);
+    el("nextFromButtons").addEventListener("click", nextWord);
+    el("speakBtn").addEventListener("click", speakCurrent);
+    document.body.addEventListener("click", (evt) => {
+      const inCard = evt.target.closest(".answer-area") || evt.target.closest(".detail") || evt.target.closest(".audio-btn");
+      if (!inCard) el("detail").classList.add("show");
+    });
+
+    render();
+    speakCurrent();
+  </script>
+</body>
+</html>

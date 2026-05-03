@@ -1,0 +1,127 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: crossborder-english-postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  redis:
+    image: redis:7-alpine
+    container_name: crossborder-english-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 8
+
+  # 单容器：xiaohongshu-mcp（18060）+ FastAPI（8000），见 docker/Dockerfile.backend-with-xhs
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend-with-xhs
+    # 官方 MCP 镜像多为 amd64；Apple Silicon 可保留此行避免拉取/运行异常
+    platform: linux/amd64
+    container_name: crossborder-english-backend
+    init: true
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_NAME: ${APP_NAME}
+      DEBUG: ${DEBUG}
+      API_PREFIX: ${API_PREFIX}
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      # 与前端「我的」管理员、登录学习场景一致（可被根目录 .env 覆盖）
+      ADMIN_NICKNAMES: ${ADMIN_NICKNAMES:-admin}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_EXPIRE_HOURS: ${JWT_EXPIRE_HOURS:-168}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      LEARNING_SCENE_OPTIONS: "${LEARNING_SCENE_OPTIONS:-产品经理,跨境电商,职场沟通}"
+      LEARNING_SCENE_FILTER_MAP_JSON: ${LEARNING_SCENE_FILTER_MAP_JSON:-}
+      # 与 MCP 同容器，勿改为 host.docker.internal
+      XHS_MCP_BASE_URL: ${XHS_MCP_BASE_URL:-http://127.0.0.1:18060}
+      XHS_TARGET_USER_ID: ${XHS_TARGET_USER_ID:-706600671}
+      XHS_SEARCH_KEYWORD: ${XHS_SEARCH_KEYWORD:-Ryan外企口语}
+      XHS_SEARCH_KEYWORDS: ${XHS_SEARCH_KEYWORDS:-}
+      XHS_TARGET_NICKNAME: ${XHS_TARGET_NICKNAME:-Ryan外企口语}
+      XHS_SEARCH_FILTER_SCOPE: ${XHS_SEARCH_FILTER_SCOPE:-}
+      XHS_ALLOW_HOME_FEED_FALLBACK: ${XHS_ALLOW_HOME_FEED_FALLBACK:-false}
+      XHS_NOTE_TITLE_MUST_CONTAIN: ${XHS_NOTE_TITLE_MUST_CONTAIN:-外企口语}
+      # 可选：设置后可在浏览器打开 /api/v1/xhs-login/qr.png?token=<此值> 直接看图（勿暴露公网）
+      XHS_PUBLIC_QR_TOKEN: ${XHS_PUBLIC_QR_TOKEN:-}
+    ports:
+      - "8000:8000"
+      # 可选：宿主机调试 MCP；不需要可不映射
+      - "18060:18060"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      # 代码热更新（与旧 backend 挂载路径一致，WORKDIR=/svc）
+      - ./backend:/svc
+      # 与上游 xiaohongshu-mcp docker-compose 一致：登录态与发布图
+      - xhs_mcp_data:/app/data
+      - xhs_mcp_images:/app/images
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -sf http://127.0.0.1:18060/health && curl -sf http://127.0.0.1:8000/api/v1/health",
+        ]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: crossborder-english-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev"
+
+volumes:
+  postgres_data:
+  redis_data:
+  xhs_mcp_data:
+  xhs_mcp_images:

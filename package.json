@@ -1,0 +1,11 @@
+{
+  "name": "english-learning",
+  "private": true,
+  "description": "根目录可执行 npm install，依赖安装在 frontend workspace",
+  "workspaces": ["frontend"],
+  "scripts": {
+    "dev": "npm run dev -w crossborder-english",
+    "build": "npm run build -w crossborder-english",
+    "preview": "npm run preview -w crossborder-english"
+  }
+}

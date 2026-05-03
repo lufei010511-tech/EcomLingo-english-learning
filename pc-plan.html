@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨境PM英语 - 学习计划(PC)</title>
+  <style>
+    body{margin:0;background:#f5f7fb;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#0f172a}
+    .wrap{max-width:1080px;margin:20px auto;padding:0 14px}
+    h1{margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .card{background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:14px}
+    .k{font-size:13px;color:#64748b}
+    .v{font-size:36px;font-weight:800;margin:6px 0}
+    .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+    .day{height:40px;border:1px solid #dbe4ec;border-radius:8px;display:grid;place-items:center;font-weight:700;background:#fff}
+    .on{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+    button{margin-top:14px;border:none;background:#2563eb;color:#fff;border-radius:10px;height:44px;padding:0 14px;font-weight:800}
+    .calendar{margin-top:12px;border:1px dashed #bfdbfe;border-radius:10px;padding:12px;color:#1e40af;background:#eff6ff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>学习计划定制</h1>
+    <div class="grid">
+      <section class="card">
+        <div class="k">每日学习时长</div>
+        <div class="v"><span id="m">20</span> min</div>
+        <input id="r" type="range" min="10" max="30" step="5" value="20" style="width:100%" />
+        <div class="k">建议配置：新词 <b id="n">13</b> / 复习词 <b id="rv">14</b></div>
+      </section>
+      <section class="card">
+        <div class="k">每周学习日</div>
+        <div class="days" id="days"></div>
+      </section>
+    </div>
+    <section class="card calendar">
+      保存后会自动生成未来30天任务表；如当天未学习，系统将自动顺延任务不强制补卡。
+    </section>
+    <button>保存设置</button>
+  </div>
+  <script>
+    const names=["周一","周二","周三","周四","周五","周六","周日"];
+    const set=new Set([0,1,2,3,4]);
+    function paint(){
+      const root=document.getElementById("days");
+      root.innerHTML=names.map((n,i)=>`<div class="day ${set.has(i)?"on":""}" data-i="${i}">${n}</div>`).join("");
+      [...root.children].forEach(el=>el.onclick=()=>{const i=+el.dataset.i; set.has(i)?set.delete(i):set.add(i); paint();});
+    }
+    document.getElementById("r").oninput=(e)=>{
+      const v=+e.target.value;
+      document.getElementById("m").textContent=v;
+      document.getElementById("n").textContent=Math.round(v*0.65);
+      document.getElementById("rv").textContent=Math.round(v*0.7);
+    };
+    paint();
+  </script>
+</body>
+</html>

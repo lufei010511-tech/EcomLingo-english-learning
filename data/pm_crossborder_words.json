@@ -1,0 +1,22 @@
+[
+  {"word": "MOQ", "phonetic": "/ˌem əʊ ˈkjuː/", "meaning": "最小起订量（Minimum Order Quantity）", "example": "What is the MOQ for bulk orders?", "example_zh": "批量订单的最小起订量是多少？", "category": "采购与供应链"},
+  {"word": "lead time", "phonetic": "/ˌliːd ˈtaɪm/", "meaning": "交期；从下单到发货的时间", "example": "Our standard lead time is 14 business days.", "example_zh": "我们的标准交期是 14 个工作日。", "category": "供应链"},
+  {"word": "SKU", "phonetic": "/ˌes keɪ ˈjuː/", "meaning": "库存量单位", "example": "Each color variant is a separate SKU.", "example_zh": "每种颜色变体是一个独立 SKU。", "category": "供应链"},
+  {"word": "ASIN", "phonetic": "/ˈeɪsɪn/", "meaning": "亚马逊标准识别号", "example": "Share the ASIN so we can track the listing.", "example_zh": "发一下 ASIN，方便我们跟踪商品页。", "category": "平台运营"},
+  {"word": "listing", "phonetic": "/ˈlɪstɪŋ/", "meaning": "商品刊登/详情页", "example": "Optimize the listing title for search.", "example_zh": "优化 listing 标题以利于搜索。", "category": "平台运营"},
+  {"word": "conversion", "phonetic": "/kənˈvɜːʃn/", "meaning": "转化；转化率", "example": "A/B test the CTA to lift conversion.", "example_zh": "对行动按钮做 A/B 测试以提升转化率。", "category": "增长与数据"},
+  {"word": "CTR", "phonetic": "/ˌsiː tiː ˈɑː/", "meaning": "点击率（Click-Through Rate）", "example": "CTR dropped after we changed the main image.", "example_zh": "换主图后点击率下降了。", "category": "广告投放"},
+  {"word": "ROAS", "phonetic": "/ˈrəʊæs/", "meaning": "广告支出回报率", "example": "We need ROAS above 3 to scale spend.", "example_zh": "ROAS 要高于 3 我们才敢加预算。", "category": "广告投放"},
+  {"word": "fulfillment", "phonetic": "/fʊlˈfɪlmənt/", "meaning": "履约；订单履行", "example": "Use FBA for faster fulfillment.", "example_zh": "用 FBA 加快履约。", "category": "物流"},
+  {"word": "3PL", "phonetic": "/ˌθriː piː ˈel/", "meaning": "第三方物流", "example": "We outsourced warehousing to a 3PL.", "example_zh": "我们把仓储外包给了第三方物流。", "category": "物流"},
+  {"word": "customs clearance", "phonetic": "/ˈkʌstəmz ˈklɪərəns/", "meaning": "清关", "example": "Delays in customs clearance affect delivery.", "example_zh": "清关延误会影响送达。", "category": "外贸"},
+  {"word": "Incoterms", "phonetic": "/ˈɪnkəʊtɜːmz/", "meaning": "国际贸易术语（如 FOB、CIF）", "example": "Confirm Incoterms before signing the contract.", "example_zh": "签合同前先确认贸易术语。", "category": "外贸"},
+  {"word": "proforma invoice", "phonetic": "/prəˈfɔːmə ˈɪnvɔɪs/", "meaning": "形式发票", "example": "Please send a proforma invoice for prepayment.", "example_zh": "请发形式发票以便预付。", "category": "外贸"},
+  {"word": "chargeback", "phonetic": "/ˈtʃɑːdʒbæk/", "meaning": "（支付）退单/拒付", "example": "High chargeback rates risk account suspension.", "example_zh": "拒付率高可能导致账号受限。", "category": "风控与支付"},
+  {"word": "PRD", "phonetic": "/ˌpiː ɑː ˈdiː/", "meaning": "产品需求文档", "example": "The PRD should cover edge cases and metrics.", "example_zh": "PRD 应覆盖边界情况和指标。", "category": "产品经理"},
+  {"word": "MVP", "phonetic": "/ˌem viː ˈpiː/", "meaning": "最小可行产品", "example": "Ship the MVP first, then iterate.", "example_zh": "先上线 MVP，再迭代。", "category": "产品经理"},
+  {"word": "backlog", "phonetic": "/ˈbæklɒɡ/", "meaning":（待办）需求池", "example": "Prioritize the backlog for next sprint.", "example_zh": "为下个迭代排需求优先级。", "category": "产品经理"},
+  {"word": "stakeholder", "phonetic": "/ˈsteɪkhəʊldə/", "meaning": "利益相关方", "example": "Align stakeholders before the roadmap review.", "example_zh": "路线图评审前先对齐各方。", "category": "产品经理"},
+  {"word": "go-to-market", "phonetic": "/ˌɡəʊ tə ˈmɑːkɪt/", "meaning": "上市/GTM 策略", "example": "Define GTM for the new marketplace.", "example_zh": "为新市场制定上市策略。", "category": "市场与运营"},
+  {"word": "unit economics", "phonetic": "/ˈjuːnɪt ˌiːkəˈnɒmɪks/", "meaning": "单位经济模型", "example": "Unit economics must work before scaling ads.", "example_zh": "放量投广告前单位经济要算得过来。", "category": "商业与财务"}
+]

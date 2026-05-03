@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>跨境PM英语 - 学习计划(H5)</title>
+  <style>
+    body{margin:0;background:#f4f7fb;font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#0f172a}
+    .app{max-width:430px;margin:0 auto;min-height:100vh;padding:16px 14px 80px}
+    h1{margin:6px 0 14px;font-size:24px}
+    .card{background:#fff;border:1px solid #e7edf3;border-radius:14px;padding:14px;margin-bottom:12px}
+    .label{font-size:13px;color:#64748b;margin-bottom:8px}
+    .value{font-size:28px;font-weight:800}
+    input[type=range]{width:100%}
+    .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+    .day{border:1px solid #dbe4ec;background:#fff;border-radius:8px;height:36px;display:grid;place-items:center;font-size:12px;font-weight:700}
+    .day.on{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+    button{width:100%;height:44px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:800}
+    .tip{font-size:13px;color:#475569;line-height:1.5}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>学习计划</h1>
+    <section class="card">
+      <div class="label">每日学习时长</div>
+      <div class="value"><span id="mins">20</span> min</div>
+      <input id="slider" type="range" min="10" max="30" step="5" value="20" />
+      <div class="tip">系统估算：新词 <span id="newWords">13</span> 个 + 复习词 <span id="reviewWords">14</span> 个</div>
+    </section>
+
+    <section class="card">
+      <div class="label">每周学习天数</div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="card">
+      <div class="label">提醒设置</div>
+      <div class="tip">每个学习日 20:00 推送提醒（当日未学习时）。</div>
+    </section>
+
+    <button>保存计划并生成30天任务</button>
+  </main>
+  <script>
+    const dayNames = ["一","二","三","四","五","六","日"];
+    const onSet = new Set([0,1,2,3,4]);
+    const days = document.getElementById("days");
+    function renderDays(){
+      days.innerHTML = dayNames.map((d,i)=>`<div class="day ${onSet.has(i) ? "on":""}" data-i="${i}">周${d}</div>`).join("");
+      [...days.children].forEach(el=>{
+        el.onclick=()=>{
+          const i=Number(el.dataset.i);
+          if(onSet.has(i)) onSet.delete(i); else onSet.add(i);
+          renderDays();
+        };
+      });
+    }
+    const slider = document.getElementById("slider");
+    slider.oninput=()=>{
+      const v=Number(slider.value);
+      document.getElementById("mins").textContent=String(v);
+      document.getElementById("newWords").textContent=String(Math.round(v*0.65));
+      document.getElementById("reviewWords").textContent=String(Math.round(v*0.7));
+    };
+    renderDays();
+  </script>
+</body>
+</html>

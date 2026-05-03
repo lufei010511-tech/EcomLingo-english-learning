@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>跨境PM英语 - 考试(H5)</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f8fafc;color:#0f172a}
+    .app{max-width:430px;margin:0 auto;min-height:100vh;padding:14px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+    .timer{background:#fee2e2;color:#991b1b;border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px}
+    .card{background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:14px}
+    .q{font-size:20px;font-weight:800;margin-bottom:10px}
+    .opt{display:block;width:100%;text-align:left;margin-bottom:8px;border:1px solid #dbe4ec;background:#fff;border-radius:8px;padding:10px 12px}
+    .opt.right{background:#dcfce7;border-color:#86efac}
+    .opt.wrong{background:#fee2e2;border-color:#fca5a5}
+    .next{margin-top:10px;width:100%;height:42px;border:none;background:#2563eb;color:#fff;border-radius:9px;font-weight:800}
+    .result{margin-top:12px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:12px;display:none}
+    .big{font-size:34px;font-weight:800;color:#16a34a}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top">
+      <h2 style="margin:0">词汇测试</h2>
+      <span class="timer" id="timer">04:59</span>
+    </div>
+    <section class="card">
+      <div class="q" id="q">conversion</div>
+      <button class="opt" data-a="0">库存周转</button>
+      <button class="opt" data-a="1">转化率</button>
+      <button class="opt" data-a="0">站内广告</button>
+      <button class="opt" data-a="0">采购单价</button>
+      <button class="next" id="next">下一题</button>
+    </section>
+    <section class="result" id="result">
+      <div>本次成绩</div>
+      <div class="big">90%</div>
+      <div style="color:#475569">错题已加入生词本，建议明天优先复习。</div>
+    </section>
+  </main>
+  <script>
+    let left = 299;
+    const timer = document.getElementById("timer");
+    const result = document.getElementById("result");
+    setInterval(()=>{
+      left = Math.max(0, left - 1);
+      const m = String(Math.floor(left/60)).padStart(2,"0");
+      const s = String(left%60).padStart(2,"0");
+      timer.textContent = `${m}:${s}`;
+    },1000);
+    document.querySelectorAll(".opt").forEach(btn=>{
+      btn.onclick=()=>{
+        const ok = btn.dataset.a === "1";
+        document.querySelectorAll(".opt").forEach(x=>x.classList.remove("right","wrong"));
+        btn.classList.add(ok ? "right" : "wrong");
+      };
+    });
+    document.getElementById("next").onclick=()=>{ result.style.display = "block"; };
+  </script>
+</body>
+</html>

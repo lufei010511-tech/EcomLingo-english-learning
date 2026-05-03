@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨境PM英语学习平台 - 原型入口</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: #0f172a;
+    }
+    .card {
+      width: min(92vw, 560px);
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0 0 20px; color: #475569; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    a {
+      text-decoration: none;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>跨境PM英语学习平台</h1>
+    <p><strong>全栈应用（Vue + FastAPI）</strong>：请先在本机启动后端与前端（见 <code>README.md</code> / <code>docs/CONNECT.md</code>），再打开：</p>
+    <p style="margin-bottom:16px;"><a href="http://127.0.0.1:5173" style="display:block;padding:14px;border-radius:10px;background:#047857;color:#fff;border:none;">打开 Vue 应用（默认 http://127.0.0.1:5173）</a></p>
+    <p style="font-size:14px;color:#64748b;margin-bottom:20px;">Docker：<code>docker compose up -d --build</code> 后同上链接。以下为早期静态原型预览：</p>
+    <div class="btns" style="grid-template-columns:1fr 1fr;">
+      <a href="./mobile-h5.html">手机端-学习页</a>
+      <a href="./pc-web.html">PC端-学习台</a>
+      <a href="./mobile-notebook.html">手机端-生词本</a>
+      <a href="./mobile-speaking.html">手机端-听说练习</a>
+      <a href="./mobile-plan.html">手机端-学习计划</a>
+      <a href="./mobile-exam.html">手机端-考试</a>
+      <a href="./pc-exam.html">PC端-考试中心</a>
+      <a href="./pc-admin.html">PC端-管理员后台</a>
+      <a href="./pc-plan.html">PC端-学习计划</a>
+      <a href="./pc-notebook.html">PC端-生词本管理</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "english": "What is the MOQ if we order 500 units?",
+    "chinese": "我们订 500 件的话最小起订量是多少？",
+    "keyword_hint": "MOQ = Minimum Order Quantity",
+    "scene": "供应链管理"
+  },
+  {
+    "english": "The listing was suppressed due to policy violation.",
+    "chinese": "商品页因违反政策被下架了。",
+    "keyword_hint": "listing = 商品刊登/详情页；suppressed = 下架/抑制",
+    "scene": "电商运营"
+  },
+  {
+    "english": "We need to improve unit economics before scaling ads.",
+    "chinese": "在加大广告投放前，我们要先改善单位经济。",
+    "keyword_hint": "unit economics = 单位经济模型",
+    "scene": "增长"
+  },
+  {
+    "english": "Please update the PRD with acceptance criteria.",
+    "chinese": "请把验收标准写进 PRD。",
+    "keyword_hint": "PRD = Product Requirements Document；acceptance criteria = 验收标准",
+    "scene": "产品管理"
+  },
+  {
+    "english": "Customs clearance delayed the shipment by three days.",
+    "chinese": "清关延误了三天才发货。",
+    "keyword_hint": "customs clearance = 清关",
+    "scene": "跨境物流"
+  }
+]

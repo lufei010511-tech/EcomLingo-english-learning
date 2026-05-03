@@ -1,0 +1,41 @@
+# FastAPI 后端 + xiaohongshu-mcp 单容器（supervisord 双进程）
+# MCP 使用官方镜像中的 Chrome + 已编译二进制；本层仅叠加 Python 与业务代码。
+# 构建上下文：项目根目录（english_learning/）
+
+FROM xpzouying/xiaohongshu-mcp:latest
+
+USER root
+
+RUN mkdir -p /app/data /app/images \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+        ca-certificates \
+        software-properties-common \
+        supervisor \
+        libgl1 \
+        libglib2.0-0 \
+    && add-apt-repository ppa:deadsnakes/ppa -y \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3.11 \
+        python3.11-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
+
+WORKDIR /svc
+COPY backend/requirements.txt /svc/requirements.txt
+RUN python3.11 -m pip install --no-cache-dir -r /svc/requirements.txt
+
+COPY backend/app /svc/app
+
+COPY docker/supervisord.conf /etc/supervisord.conf
+COPY docker/supervisord-app.conf /etc/supervisor/conf.d/app.conf
+
+ENV XHS_MCP_BASE_URL=http://127.0.0.1:18060
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000 18060
+
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]

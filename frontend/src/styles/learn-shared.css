@@ -1,0 +1,231 @@
+/**
+ * 词汇学习 / 听说 共用：今日队列说明、队列角色标签、太简单
+ */
+
+.wp-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.wp-link {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--wp-on-surface-variant);
+  padding: 6px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.wp-learn-intro {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: var(--wp-radius-lg);
+  background: var(--wp-surface);
+  border: 1px solid rgba(191, 201, 195, 0.25);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--wp-on-surface);
+}
+
+.wp-learn-intro-line strong {
+  color: var(--wp-primary);
+}
+
+.wp-learn-intro-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.wp-learn-intro-kicker {
+  display: inline;
+  font-size: var(--text-overline);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wp-on-surface-variant);
+}
+
+.wp-learn-intro-account {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--wp-primary);
+}
+
+.wp-learn-intro-foot {
+  margin-top: 10px;
+  font-size: var(--text-overline);
+  line-height: 1.5;
+  color: var(--wp-on-surface-variant);
+}
+
+.wp-learn-intro-foot strong {
+  color: var(--wp-primary);
+  font-weight: 800;
+}
+
+/* —— 每日目标 + 进度条（词汇 / 听说）—— */
+.wp-daily {
+  margin-bottom: 24px;
+}
+
+.wp-daily-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.wp-daily-head {
+  font-size: var(--text-overline);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wp-on-surface-variant);
+}
+
+.wp-daily-num {
+  font-size: var(--text-title);
+  font-weight: 800;
+  margin-top: 4px;
+  font-family: var(--font-app);
+}
+
+.wp-daily-total {
+  font-size: var(--text-subheading);
+  color: var(--wp-outline);
+  font-weight: 600;
+}
+
+.wp-daily-pct {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--wp-primary);
+}
+
+.wp-daily-progress-detail {
+  margin-top: 8px;
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--wp-on-surface-variant);
+  font-weight: 600;
+}
+
+.wp-daily-progress-detail strong {
+  color: var(--wp-primary);
+  font-weight: 800;
+}
+
+.wp-progress-track {
+  height: 8px;
+  background: var(--wp-surface-high);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.wp-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wp-primary), #0a7c5f);
+  transition: width 0.25s ease;
+}
+
+.wp-learn-intro-tag {
+  margin-top: 8px;
+  font-size: var(--text-caption);
+  font-weight: 800;
+  color: var(--wp-tertiary);
+}
+
+.wp-learn-intro-backlog {
+  margin-top: 8px;
+  font-size: var(--text-caption);
+  color: var(--wp-on-surface-variant);
+}
+
+.wp-learn-intro-backlog strong {
+  color: var(--wp-primary);
+  font-weight: 800;
+}
+
+.wp-learn-intro-hint {
+  margin-top: 8px;
+  font-size: var(--text-caption);
+  color: var(--wp-primary);
+  font-weight: 600;
+}
+
+/* 与词汇卡片标签一致，听说页场景下复用 */
+.wp-learn-chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: var(--text-overline);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wp-primary);
+  background: var(--wp-surface-low);
+  border: 1px solid rgba(191, 201, 195, 0.35);
+  margin-bottom: 12px;
+}
+
+.wp-learn-chip + .wp-learn-chip {
+  margin-left: 8px;
+}
+
+.wp-learn-chip--scene {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: var(--text-overline);
+}
+
+.wp-learn-chip--review {
+  background: rgba(79, 126, 140, 0.12);
+  color: #006494;
+  border-color: rgba(79, 126, 140, 0.25);
+}
+
+.wp-learn-chip--new {
+  background: rgba(6, 78, 59, 0.1);
+  color: var(--wp-primary);
+}
+
+.wp-learn-chip--loop {
+  background: rgba(120, 90, 20, 0.12);
+  color: #7a5a12;
+  border-color: rgba(120, 90, 20, 0.28);
+}
+
+.wp-learn-chip--diff {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: var(--text-overline);
+  background: rgba(6, 78, 59, 0.1);
+  color: var(--wp-primary);
+  border-color: rgba(6, 78, 59, 0.22);
+}
+
+.wp-simple-pill {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  font-size: var(--text-caption);
+  color: var(--wp-on-surface-variant);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.wp-simple-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

@@ -1,0 +1,10 @@
+# 构建 backend+xhs 镜像时减小上下文（context = 项目根）
+frontend/node_modules
+**/node_modules
+**/__pycache__
+**/*.pyc
+.git
+.env
+*.db
+.cursor
+**/.venv
